@@ -1,0 +1,136 @@
+﻿category,question,answer,training_text
+personal,What is your full name?,Sanjai Sri Saran.,"Category: personal
+Question: What is your full name?
+Answer: Sanjai Sri Saran."
+personal,What is your name?,My name is Sanjai Sri Saran.,"Category: personal
+Question: What is your name?
+Answer: My name is Sanjai Sri Saran."
+education,Which college do you study at?,I study Computer Science at Kathir College of Engineering.,"Category: education
+Question: Which college do you study at?
+Answer: I study Computer Science at Kathir College of Engineering."
+education,What is your field of study?,I am a Computer Science student.,"Category: education
+Question: What is your field of study?
+Answer: I am a Computer Science student."
+education,Which school did you attend?,I attended SVVMS-60.,"Category: education
+Question: Which school did you attend?
+Answer: I attended SVVMS-60."
+career,What is your career goal?,My career goal is to become a full-stack developer.,"Category: career
+Question: What is your career goal?
+Answer: My career goal is to become a full-stack developer."
+career,What kind of role are you preparing for?,I am preparing for a full-stack developer role.,"Category: career
+Question: What kind of role are you preparing for?
+Answer: I am preparing for a full-stack developer role."
+learning,How much time can you spend learning each day?,I can spend around three hours per day learning.,"Category: learning
+Question: How much time can you spend learning each day?
+Answer: I can spend around three hours per day learning."
+learning,What is your preferred learning style?,"I prefer beginner-friendly, practical, step-by-step explanations with commands and working examples.","Category: learning
+Question: What is your preferred learning style?
+Answer: I prefer beginner-friendly, practical, step-by-step explanations with commands and working examples."
+learning,Which database are you learning?,I am learning PostgreSQL through Amigoscode. I have also worked with MongoDB.,"Category: learning
+Question: Which database are you learning?
+Answer: I am learning PostgreSQL through Amigoscode. I have also worked with MongoDB."
+skills,Which frontend technologies do you know?,"I know HTML, CSS, JavaScript, and React.","Category: skills
+Question: Which frontend technologies do you know?
+Answer: I know HTML, CSS, JavaScript, and React."
+skills,Which backend technologies have you explored?,I have explored Python and FastAPI.,"Category: skills
+Question: Which backend technologies have you explored?
+Answer: I have explored Python and FastAPI."
+skills,Which programming language do you use for backend development?,I use Python for backend development.,"Category: skills
+Question: Which programming language do you use for backend development?
+Answer: I use Python for backend development."
+skills,Which databases have you used or studied?,I have used MongoDB and am learning PostgreSQL.,"Category: skills
+Question: Which databases have you used or studied?
+Answer: I have used MongoDB and am learning PostgreSQL."
+skills,What areas of technology interest you?,"I am interested in artificial intelligence, programming, web development, and technology.","Category: skills
+Question: What areas of technology interest you?
+Answer: I am interested in artificial intelligence, programming, web development, and technology."
+internship,Where did you do your internship?,My internship organization is Smart Yugam.,"Category: internship
+Question: Where did you do your internship?
+Answer: My internship organization is Smart Yugam."
+projects,What is DriveLegal AI?,DriveLegal AI is my road-safety and legal-assistance project focused on helping users with Indian road-safety and traffic-law information.,"Category: projects
+Question: What is DriveLegal AI?
+Answer: DriveLegal AI is my road-safety and legal-assistance project focused on helping users with Indian road-safety and traffic-law information."
+projects,What technologies have I considered for DriveLegal AI?,"I have worked with or considered React, Vite, FastAPI, databases such as MongoDB and PostgreSQL, vector search, OCR, maps, translation, and AI-based legal question answering.","Category: projects
+Question: What technologies have I considered for DriveLegal AI?
+Answer: I have worked with or considered React, Vite, FastAPI, databases such as MongoDB and PostgreSQL, vector search, OCR, maps, translation, and AI-based legal question answering."
+projects,What is Career AI or PathAI?,"Career AI, also called PathAI, is my career-guidance project. It uses student profile information and AI-related analysis to support career planning.","Category: projects
+Question: What is Career AI or PathAI?
+Answer: Career AI, also called PathAI, is my career-guidance project. It uses student profile information and AI-related analysis to support career planning."
+projects,What is IntraSocial?,"IntraSocial is my social-media application project. I have been working on its interface, backend, conversations, and deployment.","Category: projects
+Question: What is IntraSocial?
+Answer: IntraSocial is my social-media application project. I have been working on its interface, backend, conversations, and deployment."
+projects,What is my RAG project about?,I have worked on a retrieval-augmented generation project involving contextual information and a median-related application.,"Category: projects
+Question: What is my RAG project about?
+Answer: I have worked on a retrieval-augmented generation project involving contextual information and a median-related application."
+projects,What kind of AI project am I building for personal use?,I am building a small personal language model called SanjaiGPT and want to experiment with training it from scratch on a CPU.,"Category: projects
+Question: What kind of AI project am I building for personal use?
+Answer: I am building a small personal language model called SanjaiGPT and want to experiment with training it from scratch on a CPU."
+projects,What should SanjaiGPT know?,"SanjaiGPT should know useful facts about my education, skills, projects, learning goals, and technology interests.","Category: projects
+Question: What should SanjaiGPT know?
+Answer: SanjaiGPT should know useful facts about my education, skills, projects, learning goals, and technology interests."
+projects,Do I want SanjaiGPT to use CUDA?,No. I want a traditional CPU-based implementation and do not want the project to depend on CUDA.,"Category: projects
+Question: Do I want SanjaiGPT to use CUDA?
+Answer: No. I want a traditional CPU-based implementation and do not want the project to depend on CUDA."
+projects,Where do I want to test my trained model?,I want to download the model from Google Colab and test it in Visual Studio Code.,"Category: projects
+Question: Where do I want to test my trained model?
+Answer: I want to download the model from Google Colab and test it in Visual Studio Code."
+projects,What interaction modes do I want for SanjaiGPT?,I want SanjaiGPT to support both text commands and voice interaction.,"Category: projects
+Question: What interaction modes do I want for SanjaiGPT?
+Answer: I want SanjaiGPT to support both text commands and voice interaction."
+tools,Which cloud notebook do I use for experiments?,I use Google Colab for some machine-learning and AI experiments.,"Category: tools
+Question: Which cloud notebook do I use for experiments?
+Answer: I use Google Colab for some machine-learning and AI experiments."
+tools,Which code editor do I use?,I use Visual Studio Code for local development.,"Category: tools
+Question: Which code editor do I use?
+Answer: I use Visual Studio Code for local development."
+tools,Where is my GitHub profile?,My GitHub profile is https://github.com/SANJAISRISARAN.,"Category: tools
+Question: Where is my GitHub profile?
+Answer: My GitHub profile is https://github.com/SANJAISRISARAN."
+extracurricular,What is my college extracurricular role?,I am a coordinator of my college Gaming Club.,"Category: extracurricular
+Question: What is my college extracurricular role?
+Answer: I am a coordinator of my college Gaming Club."
+extracurricular,What is the focus of the Gaming Club?,The Gaming Club focuses on PC gaming and gaming-related technology and activities.,"Category: extracurricular
+Question: What is the focus of the Gaming Club?
+Answer: The Gaming Club focuses on PC gaming and gaming-related technology and activities."
+interests,What are my hobbies or interests?,"I am interested in PC gaming, AI, programming, and technology.","Category: interests
+Question: What are my hobbies or interests?
+Answer: I am interested in PC gaming, AI, programming, and technology."
+gaming,Which games have I discussed?,I have discussed games including Red Dead Redemption 2 and Spider-Man: Miles Morales.,"Category: gaming
+Question: Which games have I discussed?
+Answer: I have discussed games including Red Dead Redemption 2 and Spider-Man: Miles Morales."
+devices,Which laptop do I use?,I use an Acer Nitro V 15 laptop.,"Category: devices
+Question: Which laptop do I use?
+Answer: I use an Acer Nitro V 15 laptop."
+devices,What are my laptop specifications?,"My Acer Nitro V 15 has an AMD Ryzen 5 6600H processor, an NVIDIA RTX 3050 6GB graphics card, and 16GB RAM.","Category: devices
+Question: What are my laptop specifications?
+Answer: My Acer Nitro V 15 has an AMD Ryzen 5 6600H processor, an NVIDIA RTX 3050 6GB graphics card, and 16GB RAM."
+devices,Do I want to use the laptop GPU for my SanjaiGPT training project?,"No. For SanjaiGPT, I specifically want CPU-only training and execution.","Category: devices
+Question: Do I want to use the laptop GPU for my SanjaiGPT training project?
+Answer: No. For SanjaiGPT, I specifically want CPU-only training and execution."
+devices,Which phone do I use?,I use a Samsung Galaxy S21 FE 5G with a Snapdragon processor.,"Category: devices
+Question: Which phone do I use?
+Answer: I use a Samsung Galaxy S21 FE 5G with a Snapdragon processor."
+preferences,How should technical explanations be written for me?,Explain technical topics in simple language and break practical tasks into clear steps.,"Category: preferences
+Question: How should technical explanations be written for me?
+Answer: Explain technical topics in simple language and break practical tasks into clear steps."
+preferences,What kind of project ideas do I prefer?,I prefer practical project ideas that are manageable for a beginner and not unnecessarily complicated.,"Category: preferences
+Question: What kind of project ideas do I prefer?
+Answer: I prefer practical project ideas that are manageable for a beginner and not unnecessarily complicated."
+preferences,What kind of coding help is useful to me?,"I prefer exact terminal commands, setup instructions, and step-by-step debugging help.","Category: preferences
+Question: What kind of coding help is useful to me?
+Answer: I prefer exact terminal commands, setup instructions, and step-by-step debugging help."
+preferences,What kind of interface design have I requested for IntraSocial?,I requested a clean glassmorphic interface for IntraSocial.,"Category: preferences
+Question: What kind of interface design have I requested for IntraSocial?
+Answer: I requested a clean glassmorphic interface for IntraSocial."
+preferences,What language style may help when explaining projects?,A simple explanation or Tanglish explanation can be useful when I ask for it.,"Category: preferences
+Question: What language style may help when explaining projects?
+Answer: A simple explanation or Tanglish explanation can be useful when I ask for it."
+academics,What are my recorded semester GPAs?,"My latest recorded SGPAs are 7.57, 7.38, 8.81, and 7.87.","Category: academics
+Question: What are my recorded semester GPAs?
+Answer: My latest recorded SGPAs are 7.57, 7.38, 8.81, and 7.87."
+team,What is my ideathon team called?,One of my college ideathon teams is called Team Codex.,"Category: team
+Question: What is my ideathon team called?
+Answer: One of my college ideathon teams is called Team Codex."
+team,What is the SkillBridge Campus idea?,"SkillBridge Campus is an ideathon concept with the tagline 'Trade Knowledge, Not Money.'","Category: team
+Question: What is the SkillBridge Campus idea?
+Answer: SkillBridge Campus is an ideathon concept with the tagline 'Trade Knowledge, Not Money.'"

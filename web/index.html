@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SanjaiGPT — Personal Intelligence Console</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239af3cc'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='18' fill='%2308241d'%3ES%3C/text%3E%3C/svg%3E" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root { --bg:#081014; --panel:rgba(16,28,31,.75); --line:rgba(178,226,205,.13); --text:#e8f3ed; --muted:#8da39c; --mint:#9af3cc; --mint2:#55d5ab; --orange:#ffb86b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(circle at 70% -10%, #173d38 0, transparent 36%), radial-gradient(circle at 0 85%, #102a31 0, transparent 32%), var(--bg); font-family:Manrope,system-ui,sans-serif; overflow-x:hidden; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.18; background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px); background-size:48px 48px; mask-image:linear-gradient(to bottom,black,transparent 75%); }
+    .shell { width:min(1440px,100%); margin:auto; padding:28px 34px 32px; position:relative; }
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:38px; }
+    .brand { display:flex; align-items:center; gap:13px; letter-spacing:-.03em; }
+    .mark { width:38px; height:38px; border-radius:13px; display:grid; place-items:center; color:#08241d; background:linear-gradient(135deg,var(--mint),#f5f7c3); box-shadow:0 0 30px #7ef0bd44; font-weight:800; }
+    .brand strong { font-size:16px; } .brand small { display:block; color:var(--muted); font:11px 'DM Mono',monospace; margin-top:2px; letter-spacing:.04em; }
+    .status { display:flex; align-items:center; gap:9px; color:var(--muted); font:11px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.08em; }
+    .dot { width:8px; height:8px; background:var(--mint2); border-radius:50%; box-shadow:0 0 14px var(--mint2); }
+    .status.offline { color:var(--orange); } .status.offline .dot { background:var(--orange); box-shadow:0 0 14px var(--orange); }
+    .side-title span.offline { color:var(--orange); }
+    .layout { display:grid; grid-template-columns: minmax(0,1fr) 300px; gap:24px; align-items:start; }
+    .intro { display:flex; justify-content:space-between; gap:24px; align-items:end; margin-bottom:21px; }
+    .eyebrow { color:var(--mint); font:11px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.15em; margin-bottom:12px; }
+    h1 { font-size:clamp(30px,4vw,54px); line-height:1.04; letter-spacing:-.065em; margin:0; max-width:700px; font-weight:700; } h1 span { color:var(--mint); }
+    .intro p { color:var(--muted); line-height:1.65; max-width:300px; font-size:13px; margin:0 0 4px; }
+    .chat { height:calc(100vh - 250px); min-height:520px; display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); background:linear-gradient(145deg,rgba(20,39,40,.78),rgba(9,21,25,.78)); border-radius:24px; box-shadow:0 24px 80px #0005, inset 0 1px #ffffff0b; }
+    .chatbar { display:flex; justify-content:space-between; align-items:center; padding:16px 21px; border-bottom:1px solid var(--line); font:11px 'DM Mono',monospace; color:var(--muted); }
+    .chatbar .live { color:var(--mint); } .clear { color:var(--muted); background:none; border:0; cursor:pointer; font:inherit; } .clear:hover {color:var(--orange)}
+    #messages { flex:1; overflow:auto; padding:28px clamp(18px,4vw,52px); scroll-behavior:smooth; }
+    .welcome { display:flex; gap:14px; max-width:590px; margin:14px 0 30px; } .avatar { flex:0 0 34px; height:34px; display:grid; place-items:center; border:1px solid #9af3cc55; border-radius:11px; color:var(--mint); background:#9af3cc10; font-size:14px; }
+    .bubble { color:#c1d0ca; font-size:14px; line-height:1.7; } .bubble strong { color:var(--text); font-weight:600; display:block; margin-bottom:5px; } .bubble em { color:var(--mint); font-style:normal; }
+    .message { display:flex; gap:14px; margin:22px 0; animation:up .3s ease; } .message.user { justify-content:flex-end; } .message.user .bubble { max-width:70%; padding:12px 16px; color:#0b211b; background:var(--mint); border-radius:16px 16px 4px 16px; line-height:1.5; } .message.ai .bubble { max-width:72%; padding-top:2px; }
+    @keyframes up { from {opacity:0; transform:translateY(6px)} to {opacity:1;transform:none} }
+    .confidence { display:inline-flex; align-items:center; gap:7px; margin-top:11px; color:var(--muted); font:10px 'DM Mono',monospace; } .bar { width:58px; height:4px; border-radius:4px; background:#ffffff13; overflow:hidden; } .bar i { display:block; height:100%; border-radius:inherit; background:var(--mint2); }
+    .composer { display:flex; gap:11px; align-items:center; padding:16px 18px 18px; border-top:1px solid var(--line); background:#08151799; } textarea { flex:1; resize:none; color:var(--text); background:#112528; border:1px solid #a3e7cc20; border-radius:14px; outline:none; padding:14px 16px; font:13px Manrope,system-ui,sans-serif; min-height:48px; max-height:120px; } textarea:focus { border-color:#9af3cc88; box-shadow:0 0 0 3px #9af3cc0b; } .send { flex-shrink:0; border:0; border-radius:13px; width:48px; height:48px; cursor:pointer; color:#09231b; background:var(--mint); font-size:17px; transition:.2s; } .send:hover { transform:translateY(-2px); box-shadow:0 8px 22px #6be0b044; } .send:disabled { opacity:.5; cursor:wait; }
+    aside { display:flex; flex-direction:column; gap:14px; min-width:0; } .side-card { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:19px; box-shadow:inset 0 1px #ffffff08; min-width:0; } .side-title { display:flex; justify-content:space-between; color:var(--muted); font:10px 'DM Mono',monospace; text-transform:uppercase; letter-spacing:.12em; margin-bottom:20px; } .side-title span { color:var(--mint); }
+    .signal { display:flex; justify-content:space-between; align-items:end; padding-bottom:15px; border-bottom:1px solid var(--line); margin-bottom:15px; } .signal b { font-size:30px; letter-spacing:-.06em; } .signal small { color:var(--muted); font:10px 'DM Mono',monospace; }
+    .metric { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:12px; margin:12px 0; color:#bdd0c8; min-width:0; } .metric span:first-child { flex-shrink:0; } .metric span:last-child { color:var(--mint); font-family:'DM Mono',monospace; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; }
+    .category { margin:13px 0; } .cat-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; color:#c4d2cd; font-size:12px; margin-bottom:7px; } .cat-head span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .cat-head span:last-child { flex-shrink:0; color:var(--muted); font:10px 'DM Mono',monospace; white-space:nowrap; } .track { height:5px; border-radius:5px; background:#ffffff0c; overflow:hidden; } .track i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--mint2),#d8f49d); }
+    .tip { color:var(--muted); font-size:12px; line-height:1.65; margin:0; } kbd { color:var(--mint); border:1px solid #9af3cc44; padding:2px 5px; border-radius:4px; font:10px 'DM Mono',monospace; }
+    @media (max-width:900px) { .shell{padding:20px 16px}.layout{grid-template-columns:1fr}.chat{height:65vh;min-height:500px}.intro p{display:none} aside{display:grid;grid-template-columns:1fr 1fr}.side-card:last-child{grid-column:span 2} }
+    @media (max-width:600px) { header{margin-bottom:28px}.layout{gap:16px}.intro{margin-bottom:16px} h1{font-size:34px}.chat{border-radius:18px} aside{display:flex}.side-card:last-child{grid-column:auto}.message.user .bubble,.message.ai .bubble{max-width:88%} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><div class="brand"><div class="mark">S</div><div><strong>SanjaiGPT</strong><small>PERSONAL INTELLIGENCE CONSOLE · V3</small></div></div><div class="status" id="serverStatus"><i class="dot"></i><span id="statusText">connecting...</span></div></header>
+    <div class="layout">
+      <section>
+        <div class="intro"><div><div class="eyebrow">// private knowledge interface</div><h1>Ask the mind behind<br><span>the model.</span></h1></div><p>A calm, direct window into Sanjai’s personal knowledge base — grounded in the answers that matter.</p></div>
+        <div class="chat"><div class="chatbar"><span class="live">● &nbsp;CONVERSATION ACTIVE</span><button class="clear" id="clear">CLEAR MEMORY ↗</button></div><div id="messages"><div class="welcome"><div class="avatar">✦</div><div class="bubble"><strong>Good to see you.</strong>I’m SanjaiGPT — a small model with a personal point of view. Ask about <em>Sanjai’s work, studies, goals</em>, or anything in the knowledge base.</div></div></div><form class="composer" id="form"><textarea id="input" rows="1" placeholder="Ask something personal..." autocomplete="off"></textarea><button class="send" id="send" aria-label="Send">↗</button></form></div>
+      </section>
+      <aside><div class="side-card"><div class="side-title">MODEL PULSE <span id="pulseState">● CONNECTING</span></div><div class="signal"><b id="recordCount">—</b><small>known records</small></div><div class="metric"><span>Embedding engine</span><span>MiniLM-L6-v2</span></div><div class="metric"><span>Memory window</span><span>10 turns</span></div><div class="metric"><span>Dataset</span><span id="datasetName">—</span></div></div><div class="side-card"><div class="side-title">KNOWLEDGE MAP <span id="categoryCount">—</span></div><div id="categories"></div></div><div class="side-card"><div class="side-title">QUICK NOTE</div><p class="tip">Responses are matched from the personal dataset. When the confidence signal dips, treat it as an invitation to teach the model something new.</p><p class="tip" style="margin-top:15px"><kbd>ENTER</kbd> to send &nbsp; <kbd>SHIFT + ENTER</kbd> for a new line</p></div></aside>
+    </div>
+  </main>
+  <script>
+    const messages = document.querySelector('#messages');
+    const input = document.querySelector('#input');
+    const form = document.querySelector('#form');
+    const send = document.querySelector('#send');
+    const clearBtn = document.querySelector('#clear');
+    const serverStatus = document.querySelector('#serverStatus');
+    const statusText = document.querySelector('#statusText');
+    const pulseState = document.querySelector('#pulseState');
+    const datasetName = document.querySelector('#datasetName');
+    const esc = s => String(s ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
+
+    function setOnline(online) {
+      serverStatus.classList.toggle('offline', !online);
+      statusText.textContent = online ? 'local model online' : 'server offline';
+      pulseState.classList.toggle('offline', !online);
+      pulseState.textContent = online ? '● LIVE' : '● OFFLINE';
+    }
+
+    function addMessage(text, role, confidence) {
+      const el = document.createElement('div');
+      el.className = 'message ' + role;
+      let extra = '';
+      if (role === 'ai' && typeof confidence === 'number' && Number.isFinite(confidence)) {
+        const pct = Math.max(0, Math.min(100, Math.round(confidence * 100)));
+        extra = `<div class="confidence"><span>RELEVANCE</span><div class="bar"><i style="width:${pct}%"></i></div><span>${pct}%</span></div>`;
+      }
+      el.innerHTML = role === 'ai'
+        ? `<div class="avatar">✦</div><div class="bubble">${esc(text).replace(/\n/g, '<br>')}${extra}</div>`
+        : `<div class="bubble">${esc(text).replace(/\n/g, '<br>')}</div>`;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    async function api(url, options) {
+      const r = await fetch(url, options);
+      let data = {};
+      try { data = await r.json(); } catch (_) {}
+      if (!r.ok) throw new Error(data.error || `Request failed (${r.status})`);
+      return data;
+    }
+
+    async function load() {
+      try {
+        const [status, hist] = await Promise.all([api('/api/status'), api('/api/history')]);
+        setOnline(true);
+        document.querySelector('#recordCount').textContent = status.records ?? 0;
+        datasetName.textContent = status.dataset || '—';
+        datasetName.title = status.dataset || '';
+        const cats = status.categories && typeof status.categories === 'object' ? status.categories : {};
+        const entries = Object.entries(cats);
+        document.querySelector('#categoryCount').textContent = entries.length + ' CLUSTERS';
+        const max = Math.max(1, ...entries.map(([, v]) => v));
+        document.querySelector('#categories').innerHTML = entries.map(([k, v]) =>
+          `<div class="category"><div class="cat-head"><span title="${esc(k)}">${esc(k)}</span><span>${v} entries</span></div><div class="track"><i style="width:${Math.round(v / max * 100)}%"></i></div></div>`
+        ).join('');
+        if (Array.isArray(hist.history)) {
+          hist.history.forEach(x => addMessage(x.message, x.role === 'User' ? 'user' : 'ai'));
+        }
+      } catch (error) {
+        setOnline(false);
+        document.querySelector('#recordCount').textContent = 'OFF';
+        datasetName.textContent = 'SERVER OFFLINE';
+        datasetName.title = '';
+        document.querySelector('#categoryCount').textContent = '0 CLUSTERS';
+        const hint = location.protocol === 'file:'
+          ? 'Open http://127.0.0.1:8000 after starting the server with: venv\\Scripts\\python.exe web_app.py'
+          : 'I can’t reach the local model server. Start it with: venv\\Scripts\\python.exe web_app.py';
+        addMessage(hint, 'ai');
+      }
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (send.disabled) return;
+      const value = input.value.trim();
+      if (!value) return;
+      addMessage(value, 'user');
+      input.value = '';
+      input.style.height = '48px';
+      send.disabled = true;
+      try {
+        const d = await api('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: value })
+        });
+        setOnline(true);
+        addMessage(d.message, 'ai', d.confidence);
+      } catch (error) {
+        addMessage(error.message || 'Unable to reach the server.', 'ai');
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    input.addEventListener('input', () => {
+      input.style.height = '48px';
+      input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+    });
+
+    clearBtn.addEventListener('click', async () => {
+      try {
+        await api('/api/clear', { method: 'POST' });
+        document.querySelectorAll('.message').forEach(x => x.remove());
+      } catch (error) {
+        addMessage(error.message || 'Failed to clear memory.', 'ai');
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>
